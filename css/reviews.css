@@ -1,0 +1,88 @@
+/* Reviews page */
+img { display:block }
+h1,h2 { font-weight:800; text-wrap:balance }
+section { position:relative; padding:5.5rem 2.4rem }
+.y { --c:var(--y) }
+.b { --c:var(--b) }
+.l { --c:var(--l) }
+.p { --c:var(--p) }
+.note { position:relative; z-index:2; filter:drop-shadow(0 0.7rem 0.8rem rgba(36,26,51,.16)); transform:rotate(var(--r,0deg)) }
+.note:before { content:""; position:absolute; inset:0; z-index:-1; background:var(--c); border-radius:0.3rem; clip-path:polygon(0 0,100% 0,100% calc(100% - 2.6rem),calc(100% - 2.6rem) 100%,0 100%) }
+.note:after { content:""; position:absolute; right:0; bottom:0; width:2.6rem; height:2.6rem; background:color-mix(in srgb,var(--c) 72%,#fff); clip-path:polygon(0 0,100% 0,0 100%); border-top-left-radius:0.6rem }
+.hero { height:calc(940*var(--s)); padding:0; overflow:hidden }
+.hero h1 { position:absolute; left:calc(48*var(--s)); right:calc(48*var(--s)); top:calc(122*var(--s)); display:flex; justify-content:space-between; font-stretch:75%; font-size:calc(142*var(--s)); line-height:1; letter-spacing:-.01em; white-space:nowrap }
+.hero h1 .note { display:grid; place-items:center; height:calc(264*var(--s)); padding:0 calc(30*var(--s)) calc(14*var(--s)) }
+.hero h1 .note:nth-child(even) { margin-top:calc(26*var(--s)) }
+.hero p { position:absolute; left:calc(48*var(--s)); bottom:calc(64*var(--s)); width:calc(270*var(--s)); font-size:calc(26*var(--s)); font-weight:700; line-height:1.3 }
+.cast { position:absolute; right:calc(20*var(--s)); bottom:0; width:calc(1110*var(--s)); height:calc(470*var(--s)) }
+.cast img { position:absolute; height:calc(525*var(--s)); bottom:calc(-4*var(--s)) }
+.big { background:var(--b); display:grid; grid-template-columns:1fr 21rem; gap:3.6rem; align-items:center }
+q { quotes:none; display:block; font-family:Hand; font-weight:600; text-wrap:balance }
+[lang=zh] { font-family:Kai; font-weight:400; display:block; text-wrap:pretty }
+.big q { font-size:2.9rem; line-height:1.2; letter-spacing:-.01em }
+.big [lang=zh] { font-size:1.5rem; line-height:1.6; margin:1.7rem 0 2rem }
+.by b { display:block; font-size:1.2rem; font-weight:800; line-height:1.3 }
+.by span { font-size:0.9rem; line-height:1.4; display:block }
+.big figure img { width:100%; height:30rem; object-fit:cover; object-position:50% 70%; border-radius:1.6rem }
+.big figcaption { font-size:0.9rem; font-weight:600; margin-top:0.7rem }
+.wall { padding:6rem 2.4rem 7.5rem; display:grid; grid-template-columns:repeat(12,1fr); column-gap:1.6rem }
+.card { position:relative }
+.card>img { position:absolute; z-index:1 }
+.card .note { padding:2.2rem 2.4rem 2.3rem }
+.card q { font-size:1.7rem; line-height:1.28 }
+.card [lang=zh] { font-size:1.15rem; line-height:1.6; margin:1.1rem 0 1.4rem }
+.tag { font-weight:800; font-size:0.9rem; margin-bottom:0.8rem; line-height:1.2 }
+.c1 { grid-column:1/8; padding-top:15rem }
+.c2 { grid-column:8/13; padding-top:22rem }
+.c3 { grid-column:1/6; padding-top:16.5rem }
+.c4 { grid-column:6/13; padding-top:17.5rem }
+.c1>img { height:33rem; top:-1.5rem; left:10rem }
+.c2>img { height:32rem; top:6rem; left:1rem }
+.c3>img { height:32rem; top:0.9rem; left:0.5rem }
+.c4>img { height:32rem; top:3.4rem; left:8.5rem }
+.end { background:var(--ink); color:var(--cream); display:grid; grid-template-columns:1fr 26rem; align-items:center; min-height:31rem; overflow:hidden }
+.end h2 { font-size:5.6rem; font-stretch:80%; line-height:1; letter-spacing:-.008em }
+.btn { display:inline-block; background:var(--y); color:var(--ink); font-weight:800; font-size:1.2rem; padding:1rem 1.9rem 1.1rem; border-radius:4.95rem; margin-top:2.2rem; line-height:1.2 }
+.pile { position:relative; height:20rem }
+.pile .note { position:absolute; width:16.5rem; height:15.5rem; left:4.5rem; top:2rem }
+@media (max-width: 899px) {
+  section { padding:3.2rem 0.9rem }
+  .note:before { clip-path:polygon(0 0,100% 0,100% calc(100% - 1.5rem),calc(100% - 1.5rem) 100%,0 100%) }
+  .note:after { width:1.5rem; height:1.5rem }
+  .hero { height:calc(800*var(--s)) }
+  .hero h1 { left:calc(18*var(--s)); right:calc(18*var(--s)); top:calc(142*var(--s)); font-size:calc(60*var(--s)); flex-wrap:wrap; gap:calc(16*var(--s)) calc(8*var(--s)) }
+  .hero h1 .note { height:calc(132*var(--s)); padding:0 calc(10*var(--s)) calc(6*var(--s)); flex:1 1 auto }
+  .hero h1 .note:nth-child(even) { margin-top:calc(8*var(--s)) }
+  .hero p { left:calc(18*var(--s)); bottom:auto; top:calc(460*var(--s)); width:calc(340*var(--s)); font-size:calc(21*var(--s)) }
+  .cast { right:0; left:0; width:calc(390*var(--s)); height:calc(240*var(--s)) }
+  .cast img { height:calc(236*var(--s)); bottom:calc(-6*var(--s)) }
+  .cast img:last-child { left:57%!important }
+  .cast img:nth-child(3) { left:34%!important }
+  .cast img:nth-child(2) { left:11%!important }
+  .big { display:block }
+  .big q { font-size:1.65rem }
+  .big [lang=zh] { font-size:1.05rem; margin:1.1rem 0 1.3rem }
+  .big figure { margin-top:2rem }
+  .big figure img { height:19rem; border-radius:1.1rem }
+  .big figcaption { font-size:0.8rem }
+  .by b { font-size:1rem }
+  .by span { font-size:0.8rem }
+  .wall { display:block; padding:2rem 0.9rem 4rem }
+  .card { padding-top:9.5rem!important; margin-bottom:1.3rem }
+  .card .note { padding:1.4rem 1.2rem 1.7rem }
+  .card q { font-size:1.2rem }
+  .card [lang=zh] { font-size:0.95rem; margin:0.8rem 0 1.1rem }
+  .tag { font-size:0.8rem; margin-bottom:0.6rem }
+  .card>img { height:20rem!important; top:0.4rem!important; left:auto!important; right:1rem }
+  .c2>img,.c4>img { right:auto!important; left:0.8rem!important }
+  .end { display:block; min-height:0 }
+  .end h2 { font-size:2.75rem; white-space:nowrap }
+  .btn { font-size:1rem; padding:0.8rem 1.5rem 0.9rem; margin-top:1.4rem }
+  .pile { height:14.5rem; margin-top:2rem }
+  .pile .note { width:11.5rem; height:10.75rem; left:3rem }
+}
+@font-face { font-family:Hand; font-weight:300 800; font-display:swap; src:url(../fonts/shantell.woff2) format("woff2") }
+@font-face { font-family:Kai; font-display:swap; src:url(../fonts/wenkai.woff2) format("woff2") }
+.note { transition:transform .7s cubic-bezier(.25,1.35,.5,1), opacity .35s, filter .7s }
+.note.lift { opacity:0; transform:translateY(-3rem) rotate(calc(var(--r,0deg) + 7deg)) scale(1.08); filter:drop-shadow(0 40px 34px rgba(36,26,51,.12)) }
+.end .btn:focus-visible { outline-color:var(--y); outline-offset:5px }

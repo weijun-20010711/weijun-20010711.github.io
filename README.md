@@ -1,30 +1,22 @@
 # Hoong Wei Jun portfolio
 
-A light, colorful clay-style portfolio built with static HTML, CSS and JavaScript. Open index.html or serve this folder with any static web server. No installation or build step is required.
+Seven plain HTML pages with shared CSS and JavaScript. There is no build step: open the folder with any static web server.
 
-## Editing
+## Files
 
-- index.html: static personal introduction, real portrait, background, work and contact links.
-- projects/*.html: case studies, visual communication and preserved event redirects.
-- assets/site.css: shared layout and native component structure.
-- assets/clay.css: canonical light palette, Nunito/DM Sans type, soft surfaces and responsive styling.
-- assets/site.js: menu, project stages, evidence viewer, active navigation and email copying.
-- assets/previews/: optimized WebP previews with source provenance.
-- assets/images/: original photographs, designs and evidence documents, preserved.
-- DESIGN.md and .impeccable/design.json: current design system.
+- `index.html` (Main Page), `builder.html`, `connector.html`, `storyteller.html`, `explorer.html`, `reviews.html`, `contact.html`: the words and pictures of each page.
+- `css/base.css`: colours, fonts, glass bar, buttons. `css/<page>.css`: the layout of one page.
+- `js/site.js`: menu, glass bar and the colour fade between pages. `js/<page>.js`: the movement on one page. `js/scroll.js`: shared drawing helpers.
+- `img/`, `fonts/`: pictures and fonts the pages use. A picture ending in `-s` is the smaller copy for phones.
+- `assets/Hoong_Wei_Jun_Master_CV.pdf`: the CV that the CV button downloads. Replace the file to update it.
+- `projects/`: old addresses, which forward to the new pages.
 
-The site stays light, including when the visitor's system uses dark mode. The landing page has no video, typing effect, drifting backgrounds or spatial hover/focus movement. Color and pressed-state feedback remain. The hero uses an existing real portrait.
+## Good to know
 
-The evidence viewer supports Previous/Next, arrow keys, Close and Escape and restores focus to its image link. Original image links work without JavaScript. Project-stage buttons update associated content. Email copying has status feedback and a visible email-link fallback.
+- Sizes scale with the screen: 1rem is 20px on a 1440px wide screen. Below 900px the phone layout is used.
+- Visitors who turn off motion on their device see every page finished and still.
+- Fonts: Bricolage Grotesque, Shantell Sans and LXGW WenKai (all SIL Open Font License). The WenKai file holds only the characters used in the quotes, so new Chinese text needs a new file.
 
-Nunito and DM Sans are self-hosted with their licenses. Professional claims, CV, contact links and route names are preserved.
+## Check
 
-## Verification
-
-Run python tests/check_site.py to check local files, anchor targets, IDs, image metadata, button types, shared styling, required light theme and absence of removed landing video controls. Browser checks cover desktop/mobile layouts across five content pages. Lighthouse scores were not measured.
-
-## Publishing
-
-Extract the changes archive over a checkout of weijun-20010711/weijun-20010711.github.io, review and commit on a review branch. Keep existing original assets. This local delivery does not change the live site.
-
-Earlier motion files were archived recoverably in this chat's work/previous-delivery folder and do not ship.
+`python3 tests/check_site.py` checks links, headings, picture descriptions and sizes.

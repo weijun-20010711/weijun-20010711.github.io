@@ -1,0 +1,71 @@
+/* Main Page: one full screen, four personas */
+html { --t:.65s }
+body { --s:min(calc(100vw / 1440), calc(100svh / 900)); transition:background-color var(--t) var(--ease) }
+@media (min-width: 900px) { html { font-size:clamp(12px, min(calc(100vw / 72), calc(100svh / 45)), 40px) } }
+main { background:none; max-width:none; z-index:auto; height:100svh; min-height:500px; overflow:clip; touch-action:pan-y }
+.open { position:absolute; z-index:60; left:2.4rem; right:2.4rem; top:4.7rem; display:flex; justify-content:space-between; align-items:center; gap:1rem }
+h1 { font:800 1.8rem/1.1 Bric; letter-spacing:-.02em; white-space:nowrap }
+.open p { white-space:nowrap; font-size:max(.8rem,12px); line-height:1.4; text-align:right }
+.stage { position:absolute; left:50%; top:calc(50svh - 450*var(--s)); width:0; height:0; user-select:none; -webkit-user-select:none }
+.stage * { pointer-events:none }
+.word { position:absolute; left:0; top:calc(140*var(--s)); width:0; display:flex; justify-content:center; font-weight:800; font-stretch:75%; line-height:1; letter-spacing:.004em; white-space:nowrap;
+  font-size:calc(var(--f)*var(--s)); opacity:0; transform:translateX(calc(var(--side,1)*60*var(--s))) scale(.96); transition:opacity calc(var(--t)*.7) ease, transform var(--t) var(--ease) }
+.word > span { flex:none } .word i { font-style:normal; margin-right:.3em }
+.word.on { opacity:1; transform:none }
+/* A character moves between places: --x --y in design units, --k its size */
+.who { position:absolute; left:0; top:0; width:calc(600*var(--s)); aspect-ratio:1088/1456; transform-origin:0 0; transform:translate(calc(var(--x)*var(--s)), calc(var(--y)*var(--s))) scale(var(--k)); transition:transform var(--t) var(--ease), z-index var(--t); z-index:3; will-change:transform }
+.who.front { z-index:20 }
+.who img { position:absolute; inset:0; width:100%; height:100%; transition:opacity var(--t) ease }
+.who .sharp { opacity:0; filter:drop-shadow(calc(2.2*var(--s)) 0 var(--edge)) drop-shadow(calc(-2.2*var(--s)) 0 var(--edge)) drop-shadow(0 calc(-2.2*var(--s)) var(--edge)) }
+.who.front .sharp { opacity:1 } .who.front .soft { opacity:0 }
+.who .soft { filter:blur(calc(7*var(--s))) } .who.far .soft { filter:blur(calc(12*var(--s))) }
+/* Props belong to one persona and share its scene of 1800 x 1500 units */
+.props { position:absolute; left:calc(var(--px)*var(--s)); top:calc(114*var(--s)); width:calc(1800*var(--s)); height:calc(1500*var(--s)); transform:scale(var(--S)); transform-origin:0 0; z-index:19; opacity:0; visibility:hidden; transition:opacity calc(var(--t)*.6) ease, visibility 0s var(--t) }
+.props.over { z-index:21 }
+.props.on { opacity:1; visibility:visible; transition-delay:0s }
+.props > div { position:absolute; inset:0; translate:calc(var(--mx,0)*var(--depth,16)*1px) calc(var(--my,0)*var(--depth,16)*.6px) }
+.props img { position:absolute }
+.th { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke-linecap:round }
+.beam { left:1.333%; top:47%; width:80.667%; transform-origin:46% 50%; transform:translateX(-140%); transition:transform 0s var(--t) }
+.on .beam { transform:none; transition:transform var(--t) var(--ease); animation:sway 6s .7s ease-in-out infinite }
+@keyframes sway { 0%,100% { transform:none } 25% { transform:rotate(1.1deg) translateY(.5%) } 75% { transform:rotate(-1.1deg) translateY(-.5%) } }
+.paint { left:2.333%; top:57.333%; width:95.278%; clip-path:inset(-10% 100% -10% -5%); transition:clip-path 0s var(--t) }
+.on .paint { clip-path:inset(-10% -5% -10% -5%); transition:clip-path 1s .12s cubic-bezier(.5,0,.2,1); animation:wash 7s 1.2s ease-in-out infinite }
+@keyframes wash { 0%,100% { transform:none } 50% { transform:translate(1%,-2.5%) rotate(-.5deg) } }
+.map { left:2.889%; top:50.333%; width:94.222%; transform:translate(70%,-20%) rotate(9deg); transition:transform 0s var(--t) }
+.on .map { transform:none; transition:transform .8s var(--ease); animation:glide 7s .85s ease-in-out infinite }
+@keyframes glide { 0%,100% { transform:none } 30% { transform:translate(-1.2%,-3%) rotate(-1.6deg) } 70% { transform:translate(1.2%,2.5%) rotate(1.4deg) } }
+.isle { left:var(--ix); top:var(--iy); width:var(--iw) }
+.grain { position:absolute; inset:0; z-index:50; opacity:.13; mix-blend-mode:overlay; pointer-events:none; background:url(../img/grain.webp) 0 0/300px }
+.say { position:absolute; z-index:60; left:2.4rem; bottom:2.2rem; width:17.25rem }
+.lines { display:grid; align-items:end }
+.lines > div { grid-area:1/1; opacity:0; visibility:hidden; transform:translateY(.6rem); transition:opacity .25s, transform .3s, visibility 0s .3s }
+.lines > .on { opacity:1; visibility:visible; transform:none; transition:opacity .4s .25s, transform .5s .2s var(--ease), visibility 0s }
+.say h2 { font:800 1.55rem/1.1 Bric; letter-spacing:-.015em; margin-bottom:.5rem; text-wrap:balance }
+.say p { font-size:max(.85rem,13px); margin-bottom:1rem }
+.arr { display:flex; gap:.6rem }
+.arr button { width:max(2.9rem,44px); height:max(2.9rem,44px); border:2px solid; border-radius:50%; display:grid; place-items:center }
+.arr svg { width:46%; fill:none; stroke:currentColor; stroke-width:2.25; stroke-linecap:round; stroke-linejoin:round }
+.goes { position:absolute; z-index:60; right:2.4rem; bottom:2.4rem; display:grid; justify-items:end }
+.go { grid-area:1/1; font:800 1.5rem/1.1 Bric; letter-spacing:-.02em; display:flex; align-items:center; gap:.7rem; padding:.4rem 0; opacity:0; visibility:hidden; transition:opacity .25s, transform .25s var(--ease), visibility 0s .25s }
+.go.on { opacity:1; visibility:visible; transition:opacity .4s .25s, transform .25s var(--ease), visibility 0s }
+.go svg { width:1.8rem; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s var(--ease) }
+.go:hover svg { transform:translateX(6px) }
+@media (max-width: 899px) {
+  /* words keep a readable size; the scene takes the room that is left */
+  html { font-size:clamp(16.4px, min(5.128vw, 3.4svh), 28px) }
+  body { --s:clamp(.5px, min(calc(100vw / 390), calc((100svh - 19.7rem) / 375)), 1.9px) }
+  main { min-height:calc(19.7rem + 188px) }
+  .open { left:.9rem; right:.9rem; top:6.45rem; display:block }
+  h1 { font-size:1.2rem; white-space:normal; text-wrap:balance } .open p { white-space:normal; font-size:max(.65rem,12px); text-align:left; margin-top:.25rem }
+  .stage { top:calc(12rem + max(0px, (100svh - 19.7rem - 375*var(--s))/2) - 266*var(--s)) }
+  .word { top:calc(272*var(--s)); font-size:calc(var(--fp)*min(100vw/390, 1.6*var(--s))) } .word i { margin-right:.56em }
+  .props { top:calc(266*var(--s)) }
+  .who .sharp { filter:drop-shadow(calc(1.4*var(--s)) 0 var(--edge)) drop-shadow(calc(-1.4*var(--s)) 0 var(--edge)) drop-shadow(0 calc(-1.4*var(--s)) var(--edge)) }
+  .who { width:calc(260*var(--s)) } .who .soft { filter:blur(calc(3*var(--s))) } .who.far .soft { filter:blur(calc(5*var(--s))) }
+  .say { left:.9rem; right:.9rem; width:auto; bottom:1.1rem } .say h2 { font-size:1.2rem; margin-bottom:.25rem } .say p { font-size:max(.7rem,13px); line-height:1.4; margin-bottom:.6rem }
+  .arr { gap:.4rem } .arr button { width:max(2.2rem,44px); height:max(2.2rem,44px); border-width:1.5px }
+  .goes { right:.9rem; bottom:1.1rem } .go { font-size:.95rem; gap:.3rem; min-height:max(2.2rem,44px) } .go svg { width:1.1rem }
+}
+@media (prefers-reduced-motion: reduce) { .on .beam, .on .paint, .on .map { transition:none; animation:none } }
+.props { container-type:size }
