@@ -1,0 +1,86 @@
+/* Shared style for every page.
+   1rem = 20px on the 1440px computer design, and scales with the screen.
+   --s is the unit for full-screen openings, so they always fit the window height. */
+@font-face { font-family:Bric; font-weight:200 800; font-stretch:75% 100%; font-display:swap; src:url(../fonts/bricolage.woff2) format("woff2") }
+:root {
+  --ink:#241A33; --cream:#FFF7E3; --red:#A93527;
+  --y:#FFD97D; --b:#A9DEF9; --l:#C3B1F7; --p:#FFB5A7;
+  --blue:var(--b); --lil:var(--l); --co:var(--p);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+html { font-size:clamp(12.5px, calc(100vw / 72), 30px); -webkit-text-size-adjust:100% }
+body { margin:0; background:var(--bg); color:var(--ink); font:400 max(1rem, 15px)/1.5 Bric, system-ui, sans-serif; overflow-x:clip;
+  --s:clamp(.55px, min(calc(100vw / 1440), calc(100svh / 880)), 1.5px) }
+*, ::before, ::after { box-sizing:border-box; margin:0 }
+img { display:block; width:auto; height:auto }
+a { color:inherit; text-decoration:none }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer }
+main { background:var(--cream); position:relative; z-index:0; max-width:2160px; margin-inline:auto; overflow-x:clip; outline:0 }
+:focus-visible { outline:3px solid var(--ink); outline-offset:4px; border-radius:8px }
+.dk :focus-visible { outline-color:var(--cream) }
+.skip { position:fixed; z-index:99; left:12px; top:-80px; background:var(--ink); color:var(--cream); padding:12px 20px; border-radius:99px }
+.skip:focus { top:12px }
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+/* Glass bar */
+.site-bar { position:fixed; z-index:80; inset:0 0 auto; height:0; transition:transform .35s var(--ease) }
+.site-bar > * { position:absolute }
+.glass { background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.22)), color-mix(in srgb,var(--bg) 32%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5); backdrop-filter:blur(16px) saturate(1.5);
+  border:1.5px solid rgba(255,255,255,.75); border-radius:99px;
+  box-shadow:0 10px 28px rgba(36,26,51,.16), inset 0 1px 0 #fff, inset 0 -8px 14px rgba(255,255,255,.18);
+  transition:background-color .65s var(--ease) }
+.name { left:2.4rem; top:1.55rem; font-size:max(1rem,15px); font-weight:800; letter-spacing:-.01em; line-height:1.5; transition:opacity .25s }
+.nav { left:50%; top:1rem; transform:translateX(-50%); display:flex; padding:.25rem; font-weight:600; font-size:max(.8rem,14px); line-height:1.5; white-space:nowrap }
+.nav > a, .work > button { padding:.45rem 1.1rem; border-radius:99px; display:flex; align-items:center; gap:.35rem; font-weight:inherit; line-height:inherit; transition:background-color .25s }
+.nav svg { width:.65rem; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s var(--ease) }
+.nav .on { font-weight:800; background:rgba(255,255,255,.72); box-shadow:0 2px 8px rgba(36,26,51,.14), inset 0 1px 0 #fff }
+.work [aria-expanded=true] svg { transform:rotate(180deg) }
+.work [aria-expanded=true]:not(.on) { background:rgba(255,255,255,.34) }
+.cv { right:2.4rem; top:1rem; padding:.6rem 1.3rem; font-size:max(.8rem,14px); line-height:1.5; font-weight:700 }
+.work { position:relative }
+.menu { position:absolute; right:0; top:calc(100% + .75rem); width:max(10.7rem,190px); padding:.35rem; margin:0; list-style:none; border-radius:1.3rem; font-size:max(.85rem,15px);
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.7)), color-mix(in srgb,var(--bg) 85%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4); backdrop-filter:blur(22px) saturate(1.4);
+  transform-origin:70% 0; transition:opacity .2s, transform .25s var(--ease), display .25s allow-discrete }
+.menu[hidden] { display:none; opacity:0; transform:translateY(-8px) scale(.97) }
+@starting-style { .menu:not([hidden]) { opacity:0; transform:translateY(-8px) scale(.97) } }
+.menu a { display:flex; align-items:center; gap:.6rem; padding:.5rem .7rem; min-height:44px; border-radius:.95rem }
+.menu a[aria-current] { font-weight:800 }
+.menu i { width:.9rem; height:.9rem; border-radius:50%; border:2px solid var(--ink) }
+/* Further down a page the bar slides away while reading and returns on the way up */
+.scrolled .name { opacity:0; pointer-events:none }
+.scrolled .site-bar .glass { background-color:color-mix(in srgb,var(--bg) 55%,rgba(255,255,255,.5)) }
+.away .site-bar { transform:translateY(-9rem) }
+
+/* Small lift under the mouse */
+@media (hover:hover) {
+  .btn, .cv, .links a, .go, .arr button { transition:transform .25s var(--ease), box-shadow .25s }
+  .btn:hover, .cv:hover, .links a:hover, .go:hover, .arr button:hover { transform:translateY(-4px) }
+  .btn:hover, .links a:hover { box-shadow:0 14px 26px rgba(36,26,51,.22) }
+  .nav > a:not(.on):hover, .work > button:not(.on):hover, .menu a:hover { background:rgba(255,255,255,.55) }
+  .nx h3 svg { transition:transform .3s var(--ease) } .nx:hover h3 svg { transform:translateX(8px) }
+  .nx img { transition:translate .4s var(--ease) } .nx:hover img { translate:0 -8px }
+}
+.btn:active, .links a:active, .cv:active, .arr button:active { transform:scale(.97) }
+
+/* Colour fade between pages */
+#veil { position:fixed; inset:0; z-index:70; pointer-events:none; opacity:0; transition:opacity .28s ease, background-color .42s ease }
+#veil.show { opacity:1; pointer-events:auto }
+
+@media (max-width: 899px) {
+  html { font-size:clamp(16.4px, 5.128vw, 28px); }
+  body { font-size:max(.8rem,15px); --s:clamp(.82px, calc(100vw / 390), 1.8px) }
+  .name { left:.9rem; top:1rem; font-size:.9rem }
+  .cv { right:.8rem; top:.65rem; padding:.42rem .95rem; font-size:.75rem; min-height:44px; display:grid; place-items:center }
+  .nav { top:3.3rem; width:17.9rem; justify-content:space-between; padding:.2rem; font-size:.7rem }
+  .nav > a, .work > button { padding:.45rem .6rem; gap:.2rem; min-height:40px }
+  .nav svg { width:.5rem }
+  .menu { right:auto; left:-1rem }
+  .scrolled .nav { top:.6rem } .scrolled .cv { opacity:0; pointer-events:none }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration:.01ms !important; animation:none !important; scroll-behavior:auto !important }
+}
+@media print { .site-bar { position:absolute } }
+.nx { display:block }
